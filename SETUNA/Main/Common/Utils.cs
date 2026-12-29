@@ -12,9 +12,9 @@ namespace SETUNA.Main
 {
     class URLUtils
     {
-        public const string OriginURL = "http://www.clearunit.com/clearup/setuna2/";
+        public const string OriginURL = "https://github.com/tylearymf/SETUNA2";
 
-        public const string NewURL = "https://www.github.com/tylearymf/setuna2/";
+        public const string NewURL = "https://github.com/caticat/SETUNA2";
     }
 
 

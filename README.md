@@ -1,15 +1,20 @@
-# 免责声明
-- [官方网站](http://www.clearunit.com/clearup/setuna2)（地址已挂）
-- 官方已不再维护该软件，本人基于高分屏截图不全原因，优化并维护该软件，如有侵权请联系删除！
+# Pan
 
----
+Windows 截图、标注与桌面贴图工具。Pan 在 [tylearymf/SETUNA2](https://github.com/tylearymf/SETUNA2) 的基础上修改，原始软件由 CLEARUP 开发。保留上游 [MIT 许可证](LICENSE)。
 
-## 介绍
-A best screenshot small tool (support high dpi screenshots) 
+## 使用
 
-一款好用的截图小工具（支持高分屏截图）
+运行单文件 `Pan.exe`。默认框选后快速贴图，按住 Shift 松开鼠标可先标注。贴图按 E 或右键选择「标注图片」进入编辑。直接拖动标记、拉动四角或箭头端点调整大小，双击文字修改，按 Delete 删除。按住 Ctrl 可在已有标记上绘制。
 
----
+[操作说明与快捷键](标注使用说明.txt) · [Pan 仓库](https://github.com/caticat/SETUNA2)
+
+## 构建
+
+使用 Visual Studio 的 .NET Framework 4.7 桌面开发环境，还原 SETUNA/packages.config 到根目录 packages，构建 SETUNA/SETUNA.csproj 的 Release 配置。单文件输出到 publish/AnyCPU/Pan.exe。可在仓库根目录使用 Windows PowerShell 运行 SETUNATests/AnnotationSmoke.ps1。
+
+## 上游 SETUNA2 历史资料
+
+以下截图和旧版下载链接来自上游项目。
 
 ![效果图1](壁纸示例图/示例1.png)
 ![效果图2](壁纸示例图/示例2.png)

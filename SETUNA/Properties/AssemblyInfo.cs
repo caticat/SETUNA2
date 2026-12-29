@@ -3,14 +3,14 @@ using System.Reflection;
 using System.Resources;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("SETUNA")]
-[assembly: AssemblyProduct("SETUNA")]
+[assembly: AssemblyTitle("Pan")]
+[assembly: AssemblyProduct("Pan")]
 [assembly: AssemblyCopyright("Copyright (C) 2008 CLEARUP")]
 [assembly: AssemblyTrademark("")]
 [assembly: ComVisible(false)]
 [assembly: Guid("4483e561-8b3e-427d-98a4-e0e821b7bf2f")]
-[assembly: AssemblyInformationalVersion("3.0")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyInformationalVersion("3.0.0.8")]
+[assembly: AssemblyDescription("Pan 截图与贴图工具，基于 tylearymf/SETUNA2")]
 [assembly: AssemblyCompany("clearup")]
 [assembly: NeutralResourcesLanguage("zh-CN")]
-[assembly: AssemblyVersion("3.0.0.7")]
+[assembly: AssemblyVersion("3.0.0.8")]

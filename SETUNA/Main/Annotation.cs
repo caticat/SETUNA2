@@ -51,19 +51,63 @@ namespace SETUNA.Main
                 Path[i] = new Point(Path[i].X + x, Path[i].Y + y);
         }
 
-        public void Resize(Point end)
+        public Point[] Handles()
+        {
+            if (Tool == MarkTool.箭头) return new[] { A, B };
+            var r = Bounds;
+            return new[] { r.Location, new Point(r.Right, r.Top), new Point(r.Left, r.Bottom), new Point(r.Right, r.Bottom) };
+        }
+
+        public bool Hit(Point p, int margin, bool interior)
         {
             var r = Bounds;
-            if (Tool == MarkTool.箭头) { B = end; return; }
-            if (Tool == MarkTool.文字 || Tool == MarkTool.序号)
+            margin += Stroke / 2;
+            if (!Rectangle.Inflate(r, margin, margin).Contains(p)) return false;
+            if (Tool == MarkTool.文字 || Tool == MarkTool.序号 || Tool == MarkTool.马赛克) return true;
+            if (Tool == MarkTool.箭头 || Tool == MarkTool.画笔)
             {
-                FontSize = Math.Max(8, Math.Min(160, (int)(FontSize *
-                    (double)(end.Y - r.Top) / Math.Max(1, r.Height))));
-                Measure();
+                using (var pen = new Pen(Color, margin * 2))
+                using (var line = new GraphicsPath())
+                {
+                    if (Tool == MarkTool.箭头) line.AddLine(A, B);
+                    else if (Path.Count > 1) line.AddLines(Path.ToArray());
+                    else return true;
+                    return line.IsOutlineVisible(p, pen) || Handles().Any(h =>
+                        Math.Abs(h.X - p.X) <= margin && Math.Abs(h.Y - p.Y) <= margin && Tool == MarkTool.箭头);
+                }
+            }
+            if (Tool == MarkTool.矩形) return interior || !Rectangle.Inflate(r, -margin, -margin).Contains(p);
+            using (var ellipse = new GraphicsPath())
+            using (var pen = new Pen(Color, margin * 2))
+            {
+                ellipse.AddEllipse(r);
+                return ellipse.IsOutlineVisible(p, pen) || (interior && ellipse.IsVisible(p));
+            }
+        }
+
+        public void Resize(Point end, int handle)
+        {
+            var r = Bounds;
+            if (Tool == MarkTool.箭头)
+            {
+                if (handle == 0) A = end; else B = end;
                 return;
             }
-            A = r.Location;
-            B = new Point(Math.Max(A.X + 1, end.X), Math.Max(A.Y + 1, end.Y));
+            var anchor = Handles()[3 - handle];
+            var target = Between(anchor, end);
+            if (Tool == MarkTool.文字 || Tool == MarkTool.序号)
+            {
+                double sx = (double)target.Width / Math.Max(1, r.Width);
+                double sy = (double)target.Height / Math.Max(1, r.Height);
+                double factor = Math.Abs(sx - 1) > Math.Abs(sy - 1) ? sx : sy;
+                FontSize = Math.Max(8, Math.Min(160, (int)Math.Round(FontSize * factor)));
+                Measure();
+                var current = Handles()[3 - handle];
+                Move(anchor.X - current.X, anchor.Y - current.Y);
+                return;
+            }
+            A = target.Location;
+            B = new Point(Math.Max(A.X + 1, target.Right), Math.Max(A.Y + 1, target.Bottom));
             for (int i = 0; i < Path.Count; i++)
                 Path[i] = new Point(A.X + (Path[i].X - A.X) * (B.X - A.X) / Math.Max(1, r.Width),
                     A.Y + (Path[i].Y - A.Y) * (B.Y - A.Y) / Math.Max(1, r.Height));

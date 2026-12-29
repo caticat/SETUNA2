@@ -1,4 +1,7 @@
 ﻿using System;
+using System.IO;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using com.clearunit;
 
@@ -10,6 +13,25 @@ namespace SETUNA
         // Token: 0x0600046B RID: 1131 RVA: 0x0001CA08 File Offset: 0x0001AC08
         [STAThread]
         private static void Main(string[] args)
+        {
+            AppDomain.CurrentDomain.AssemblyResolve += ResolveLibrary;
+            Run(args);
+        }
+
+        private static Assembly ResolveLibrary(object sender, ResolveEventArgs args)
+        {
+            var name = new AssemblyName(args.Name).Name;
+            using (var stream = typeof(Program).Assembly.GetManifestResourceStream("Pan.Lib." + name + ".dll"))
+            {
+                if (stream == null) return null;
+                using (var reader = new BinaryReader(stream))
+                    return Assembly.Load(reader.ReadBytes((int)stream.Length));
+            }
+        }
+
+        // Resolve embedded dependencies before the JIT compiles startup code.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static void Run(string[] args)
         {
             // 不是Win10周年更新版本及以上的，设置DPI感知
             var osVersion = Environment.OSVersion.Version;

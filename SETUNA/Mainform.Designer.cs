@@ -75,7 +75,7 @@
             // 
             this.setunaIcon.ContextMenuStrip = this.setunaIconMenu;
             this.setunaIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("setunaIcon.Icon")));
-            this.setunaIcon.Text = "SETUNA2";
+            this.setunaIcon.Text = "Pan";
             this.setunaIcon.DoubleClick += new System.EventHandler(this.setunaIcon_MouseDoubleClick);
             this.setunaIcon.MouseClick += new System.Windows.Forms.MouseEventHandler(this.setunaIcon_MouseClick);
             // 
@@ -126,7 +126,7 @@
             this.MinimumSize = new System.Drawing.Size(100, 60);
             this.Name = "Mainform";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "SETUNA";
+            this.Text = "Pan";
             this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Mainform_FormClosing);
             this.Load += new System.EventHandler(this.Mainform_Load);

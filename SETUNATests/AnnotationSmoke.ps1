@@ -1,6 +1,13 @@
 ﻿$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
-$assembly = [Reflection.Assembly]::LoadFrom((Resolve-Path 'SETUNA/bin/Release/SETUNA.exe'))
+$assembly = [Reflection.Assembly]::LoadFrom((Resolve-Path 'publish/AnyCPU/Pan.exe'))
+$resolver = $assembly.GetType('SETUNA.Program').GetMethod('ResolveLibrary',[Reflection.BindingFlags]'NonPublic,Static')
+$handler = [Delegate]::CreateDelegate([ResolveEventHandler], $resolver)
+[AppDomain]::CurrentDomain.add_AssemblyResolve($handler)
+foreach ($name in 'Newtonsoft.Json','Svg','TgaLib','System.Drawing.PSD') {
+    $lib = [Reflection.Assembly]::Load($name)
+    if ($lib.Location) { throw "External dependency: $name" }
+}
 $flags = [Reflection.BindingFlags]'Instance,NonPublic,Public'
 $editorType = $assembly.GetType('SETUNA.Main.AnnotationEditor')
 $kind = $assembly.GetType('SETUNA.Main.MarkTool')
@@ -55,7 +62,7 @@ try {
     Assert-Pixel 30 50 $false
     Send-EditorKey 'Control,Y'
     Assert-Pixel 30 50 $true
-    Select-MarkTool 选择
+    # Drag a completed shape directly without switching tools.
     Invoke-MarkDrag 140 140 150 150
     Assert-Pixel 40 50 $true
     Invoke-MarkDrag 240 240 300 300
@@ -65,9 +72,15 @@ try {
     foreach ($tool in '圆形','箭头','画笔','马赛克','序号') {
         Select-MarkTool $tool
         Invoke-MarkDrag 200 200 330 330
+        Invoke-MarkDrag 265 265 275 275
         $output = Invoke-EditorMethod Render
         $output.Dispose()
+        Send-EditorKey Delete
     }
+    Select-MarkTool 矩形
+    Invoke-MarkDrag 150 140 280 260
+    Invoke-MarkDrag 150 140 130 120
+    Assert-Pixel 30 50 $true
     Select-MarkTool 选区
     Invoke-MarkDrag 700 500 630 410
     if ($editor.Crop.Width -ne 530 -or $editor.Crop.Height -ne 310) { throw 'Crop' }

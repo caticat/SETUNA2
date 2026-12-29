@@ -40,7 +40,7 @@ namespace SETUNA
             _imgpool = new List<ScrapSource>();
             SetSubMenu();
 
-            Text = $"SETUNA {Application.ProductVersion}";
+            Text = $"Pan {Application.ProductVersion}";
 
             NetUtils.Init();
         }
@@ -422,13 +422,14 @@ namespace SETUNA
             try
             {
                 var xmlSerializer = new XmlSerializer(optSetuna.GetType(), allType);
+                Directory.CreateDirectory(Path.GetDirectoryName(configFile));
                 var fileStream = new FileStream(configFile, FileMode.Create);
                 xmlSerializer.Serialize(fileStream, optSetuna);
                 fileStream.Close();
             }
             catch
             {
-                MessageBox.Show("无法保存配置文件。", "SETUNA2", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("无法保存配置文件。", "Pan", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 
@@ -438,6 +439,8 @@ namespace SETUNA
             var configFile = SetunaOption.ConfigFile;
             try
             {
+                if (!File.Exists(configFile))
+                    configFile = Path.Combine(Application.StartupPath, "SetunaConfig.xml");
                 if (!File.Exists(configFile))
                 {
                     optSetuna = SetunaOption.GetDefaultOption();
@@ -454,7 +457,7 @@ namespace SETUNA
             catch
             {
                 optSetuna = SetunaOption.GetDefaultOption();
-                MessageBox.Show("无法读取配置文件。\n使用默认设置。", "SETUNA2", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("无法读取配置文件。\n使用默认设置。", "Pan", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
             finally
             {
@@ -762,7 +765,7 @@ namespace SETUNA
         {
             if (Application.ProductVersion != version)
             {
-                MessageBox.Show("SETUNA已经运行在不同的版本。", Application.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show("Pan 已经运行在不同的版本。", Application.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                 return;
             }
             if (args.Length > 0)

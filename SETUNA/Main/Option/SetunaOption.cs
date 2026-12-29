@@ -575,13 +575,8 @@ namespace SETUNA.Main.Option
         {
             get
             {
-                var text = Application.StartupPath;
-                text = Path.GetFullPath(Path.Combine(text, ""));
-                if (!Directory.Exists(text))
-                {
-                    Directory.CreateDirectory(text);
-                }
-                return Path.Combine(text, "SetunaConfig.xml");
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "Pan", ConfigFileName);
             }
         }
 

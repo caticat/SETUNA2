@@ -20,12 +20,12 @@ namespace SETUNA.Main.Option
             _so = opt;
             LoadSetunaOption();
 
-            linkLabel1.Text = "官方版本（地址已挂）";
+            linkLabel1.Text = "基于 tylearymf/SETUNA2 修改";
             linkLabel1.Links.Add(0, linkLabel1.Text.Length, URLUtils.OriginURL);
             linkLabel1.LinkClicked += LinkLabel1_LinkClicked;
             toolTip1.SetToolTip(linkLabel1, URLUtils.OriginURL);
 
-            linkLabel2.Text = $"优化版本 by tylearymf. Version: {System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}";
+            linkLabel2.Text = $"Pan · caticat/SETUNA2  v {System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}";
             linkLabel2.Links.Add(0, linkLabel2.Text.Length, URLUtils.NewURL);
             linkLabel2.LinkClicked += LinkLabel2_LinkClicked;
             toolTip1.SetToolTip(linkLabel2, URLUtils.NewURL);
@@ -712,7 +712,7 @@ namespace SETUNA.Main.Option
         // Token: 0x06000300 RID: 768 RVA: 0x00014B37 File Offset: 0x00012D37
         private void lblMenuAll_MouseEnter(object sender, EventArgs e)
         {
-            lblComment.Text = "SETUNA常规设置。";
+            lblComment.Text = "Pan 常规设置。";
         }
 
         // Token: 0x06000301 RID: 769 RVA: 0x00014B49 File Offset: 0x00012D49

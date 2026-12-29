@@ -23,7 +23,9 @@ namespace SETUNA.Main
         private int selected = -1;
         private Point start;
         private State state, before;
-        private bool resize;
+        private bool resize, editing;
+        private int handle = -1;
+        private Button editText, deleteButton;
         private Button palette, thickness, sizeButton, undoButton, redoButton;
         private bool alternate;
 
@@ -54,7 +56,7 @@ namespace SETUNA.Main
             zoom = capturing ? 1 : Math.Min(1f, Math.Min((Width - 24f) / source.Width, (Height - 112f) / source.Height));
             origin = new Point((int)((Width - source.Width * zoom) / 2), (int)((Height - source.Height * zoom) / 2));
             BuildBar();
-            Choose(MarkTool.矩形);
+            Choose(state.Marks.Count == 0 ? MarkTool.矩形 : MarkTool.选择);
             Shown += (s, e) => PlaceBar();
         }
 
@@ -94,7 +96,8 @@ namespace SETUNA.Main
             }));
             undoButton = Add("撤销", () => Step(undo, redo));
             redoButton = Add("重做", () => Step(redo, undo));
-            Add("删除", Delete);
+            editText = Add("改文字", EditText);
+            deleteButton = Add("删除", Delete);
             Add("复制", () => Export(false));
             Add("保存", () => Export(true));
             Add("取消", Close);
@@ -150,6 +153,8 @@ namespace SETUNA.Main
             palette.BackColor = ink.GetBrightness() < .32 ? Color.WhiteSmoke : bar.BackColor;
             thickness.Text = "粗 " + stroke;
             sizeButton.Text = "字 " + fontSize;
+            editText.Visible = Active?.Tool == MarkTool.文字;
+            deleteButton.Enabled = Active != null;
             undoButton.Enabled = undo.Count > 0;
             redoButton.Enabled = redo.Count > 0;
             PlaceBar();
@@ -189,6 +194,13 @@ namespace SETUNA.Main
             Commit();
         }
 
+        private void EditText()
+        {
+            if (Active?.Tool != MarkTool.文字) return;
+            var value = AskText(Active.Text);
+            if (value != null) Change(m => { m.Text = value; m.Measure(); });
+        }
+
         private void Delete()
         {
             if (Active == null) return;
@@ -210,8 +222,15 @@ namespace SETUNA.Main
         private Point Pixel(Point p) => new Point(Math.Max(0, Math.Min(source.Width, (int)((p.X - origin.X) / zoom))),
             Math.Max(0, Math.Min(source.Height, (int)((p.Y - origin.Y) / zoom))));
 
-        private Point ResizeHandle(Annotation mark) => mark.Tool == MarkTool.箭头 ? mark.B :
-            new Point(mark.Bounds.Right, mark.Bounds.Bottom);
+        private int HandleAt(Point p) => Active == null ? -1 :
+            Array.FindIndex(Active.Handles(), h => GripAt(h).Contains(p));
+
+        private int MarkAt(Point p)
+        {
+            if (!Crop.Contains(p)) return -1;
+            int hit = state.Marks.FindLastIndex(m => m.Hit(p, Grip, false));
+            return hit >= 0 ? hit : state.Marks.FindLastIndex(m => m.Hit(p, Grip, true));
+        }
 
         private Point[] CropCorners() => new[] { Crop.Location, new Point(Crop.Right, Crop.Top),
             new Point(Crop.Left, Crop.Bottom), new Point(Crop.Right, Crop.Bottom) };
@@ -223,20 +242,21 @@ namespace SETUNA.Main
             if (e.Button != MouseButtons.Left || before != null) return;
             start = Pixel(e.Location);
             resize = false;
-            if (tool == MarkTool.选择)
+            bool pick = tool != MarkTool.选区 && (tool == MarkTool.选择 || !ModifierKeys.HasFlag(Keys.Control));
+            handle = pick ? HandleAt(start) : -1;
+            int hit = pick ? MarkAt(start) : -1;
+            editing = handle >= 0 || hit >= 0;
+            if (editing || tool == MarkTool.选择)
             {
-                resize = Active != null && GripAt(ResizeHandle(Active)).Contains(start);
-                if (!resize)
-                    selected = state.Marks.FindLastIndex(m => Rectangle.Inflate(m.Bounds, Grip, Grip).Contains(start));
-                if (Active == null) { Invalidate(); return; }
+                if (handle < 0) selected = hit;
+                if (Active == null) { RefreshTools(); return; }
                 ink = Active.Color;
                 stroke = Active.Stroke;
                 fontSize = Active.FontSize;
                 RefreshTools();
                 if (e.Clicks == 2 && Active.Tool == MarkTool.文字)
                 {
-                    var value = AskText(Active.Text);
-                    if (value != null) Change(m => { m.Text = value; m.Measure(); });
+                    EditText();
                     return;
                 }
                 BeginEdit();
@@ -282,10 +302,10 @@ namespace SETUNA.Main
                     Math.Max(-rect.Top, Math.Min(source.Height - rect.Bottom, dy)));
                 if (rect.Width >= 10 && rect.Height >= 10) state.Crop = rect;
             }
-            else if (tool == MarkTool.选择)
+            else if (editing)
             {
                 state.Marks[selected] = before.Marks[selected].Copy();
-                if (resize) Active.Resize(p);
+                if (handle >= 0) Active.Resize(p, handle);
                 else Active.Move(dx, dy);
             }
             else
@@ -298,20 +318,25 @@ namespace SETUNA.Main
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            if (before != null) DragTo(Pixel(e.Location));
+            var p = Pixel(e.Location);
+            if (before != null) { DragTo(p); return; }
+            if (tool == MarkTool.选区) return;
+            var grip = HandleAt(p);
+            Cursor = grip >= 0 ? (grip == 0 || grip == 3 ? Cursors.SizeNWSE : Cursors.SizeNESW)
+                : MarkAt(p) >= 0 ? Cursors.SizeAll : tool == MarkTool.选择 ? Cursors.Default : Cursors.Cross;
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
             if (before == null || e.Button != MouseButtons.Left) return;
             DragTo(Pixel(e.Location));
-            if (tool == MarkTool.选择 && Pixel(e.Location) == start)
+            if (editing && Pixel(e.Location) == start)
             {
                 state = before;
                 before = null;
                 Invalidate();
             }
-            else if (tool != MarkTool.选择 && tool != MarkTool.选区 && tool != MarkTool.画笔 && Active.A == Active.B)
+            else if (!editing && tool != MarkTool.选区 && tool != MarkTool.画笔 && Active.A == Active.B)
                 CancelDrag();
             else Commit();
             Capture = false;
@@ -375,11 +400,16 @@ namespace SETUNA.Main
                 if (tool == MarkTool.选区)
                     foreach (var corner in CropCorners())
                         g.FillRectangle(Brushes.DeepSkyBlue, GripAt(corner));
-                if (Active != null && tool == MarkTool.选择)
+                if (Active != null && before == null)
                 {
                     line.DashStyle = DashStyle.Dash;
                     g.DrawRectangle(line, Active.Bounds);
-                    g.FillRectangle(Brushes.DeepSkyBlue, GripAt(ResizeHandle(Active)));
+                    line.DashStyle = DashStyle.Solid;
+                    foreach (var corner in Active.Handles())
+                    {
+                        g.FillRectangle(Brushes.White, GripAt(corner));
+                        g.DrawRectangle(line, GripAt(corner));
+                    }
                 }
             }
         }
@@ -405,7 +435,7 @@ namespace SETUNA.Main
                     if (save)
                     {
                         using (var picker = new SaveFileDialog { Filter = "PNG 图片|*.png", DefaultExt = "png",
-                            FileName = "SETUNA_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") })
+                            FileName = "Pan_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") })
                         {
                             if (picker.ShowDialog(this) != DialogResult.OK) return;
                             output.Save(picker.FileName, ImageFormat.Png);
@@ -432,7 +462,8 @@ namespace SETUNA.Main
             {
                 case Keys.Escape: Close(); break;
                 case Keys.Enter: Finish(); break;
-                case Keys.Delete: Delete(); break;
+                case Keys.F2: EditText(); break;
+                case Keys.Back: case Keys.Delete: Delete(); break;
                 case Keys.Control | Keys.Z: Step(undo, redo); break;
                 case Keys.Control | Keys.Y: Step(redo, undo); break;
                 case Keys.Control | Keys.C: Export(false); break;
