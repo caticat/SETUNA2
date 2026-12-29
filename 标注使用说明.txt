@@ -1,7 +1,7 @@
-﻿Pan 3.0.0.8 · 截图、标注与贴图
+﻿PSETUNA 3.0.0.9 · 作者 pan · 截图、标注与贴图
 基于 https://github.com/tylearymf/SETUNA2 修改，当前仓库 https://github.com/caticat/SETUNA2 。
 
-退出旧版后直接运行 Pan.exe。配置保存在 %LOCALAPPDATA%\Pan。首次启动时可从程序同目录的 SetunaConfig.xml 导入旧设置。沿用旧版贴图缓存。
+退出旧版后直接运行 PSETUNA.exe。配置保存在 %LOCALAPPDATA%\Pan。首次启动时可从程序同目录的 SetunaConfig.xml 导入旧设置。沿用旧版贴图缓存。
 
 截图
 • 默认框选后直接贴图。按住 Shift 松开鼠标，可临时改成先标注。

@@ -77,11 +77,11 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::SETUNA.Properties.Resources.icon;
+            this.pictureBox1.Image = Brand.Mascot;
             this.pictureBox1.Location = new System.Drawing.Point(9, 9);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(48, 48);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 5;
             this.pictureBox1.TabStop = false;
             // 
@@ -103,7 +103,7 @@
             this.MinimizeBox = false;
             this.Name = "HotkeyMsg";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Pan 快捷键设置";
+            this.Text = "PSETUNA 快捷键设置";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -24,8 +24,9 @@ namespace SETUNA.Main.Option
             linkLabel1.Links.Add(0, linkLabel1.Text.Length, URLUtils.OriginURL);
             linkLabel1.LinkClicked += LinkLabel1_LinkClicked;
             toolTip1.SetToolTip(linkLabel1, URLUtils.OriginURL);
+            toolTip1.SetToolTip(pictureBox1, "形象：上善无形、ZipZipPipe · dsh-desk-pet · CC BY-NC-SA 4.0");
 
-            linkLabel2.Text = $"Pan · caticat/SETUNA2  v {System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}";
+            linkLabel2.Text = $"PSETUNA · 作者 pan · v{System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}";
             linkLabel2.Links.Add(0, linkLabel2.Text.Length, URLUtils.NewURL);
             linkLabel2.LinkClicked += LinkLabel2_LinkClicked;
             toolTip1.SetToolTip(linkLabel2, URLUtils.NewURL);
@@ -712,7 +713,7 @@ namespace SETUNA.Main.Option
         // Token: 0x06000300 RID: 768 RVA: 0x00014B37 File Offset: 0x00012D37
         private void lblMenuAll_MouseEnter(object sender, EventArgs e)
         {
-            lblComment.Text = "Pan 常规设置。";
+            lblComment.Text = "PSETUNA 常规设置。";
         }
 
         // Token: 0x06000301 RID: 769 RVA: 0x00014B49 File Offset: 0x00012D49

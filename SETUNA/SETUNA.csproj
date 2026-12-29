@@ -7,11 +7,11 @@
     <ProjectGuid>{15D64201-91AD-47B1-8675-5DBB30DF6A39}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>SETUNA</RootNamespace>
-    <AssemblyName>Pan</AssemblyName>
+    <AssemblyName>PSETUNA</AssemblyName>
     <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>SETUNA.ico</ApplicationIcon>
+    <ApplicationIcon>PSETUNA.ico</ApplicationIcon>
     <StartupObject>SETUNA.Program</StartupObject>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
@@ -526,6 +526,8 @@
     </Compile>
     <Compile Include="Main\Common\WindowsAPI.cs" />
     <Compile Include="Program.cs" />
+    <EmbeddedResource Include="Resources\DeepSeek.png"><LogicalName>PSETUNA.Mascot</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="PSETUNA.ico"><LogicalName>PSETUNA.Icon</LogicalName></EmbeddedResource>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <DependentUpon>Settings.settings</DependentUpon>
@@ -705,15 +707,15 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <ItemGroup>
-    <EmbeddedResource Include="..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll"><LogicalName>Pan.Lib.Newtonsoft.Json.dll</LogicalName></EmbeddedResource>
-    <EmbeddedResource Include="..\packages\Svg.2.2.1\lib\net35\Svg.dll"><LogicalName>Pan.Lib.Svg.dll</LogicalName></EmbeddedResource>
-    <EmbeddedResource Include="..\packages\System.Drawing.PSD.0.1.0\lib\net40\System.Drawing.PSD.dll"><LogicalName>Pan.Lib.System.Drawing.PSD.dll</LogicalName></EmbeddedResource>
-    <EmbeddedResource Include="..\packages\TgaLib.1.0.2\lib\net461\TgaLib.dll"><LogicalName>Pan.Lib.TgaLib.dll</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll"><LogicalName>PSETUNA.Lib.Newtonsoft.Json.dll</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\packages\Svg.2.2.1\lib\net35\Svg.dll"><LogicalName>PSETUNA.Lib.Svg.dll</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\packages\System.Drawing.PSD.0.1.0\lib\net40\System.Drawing.PSD.dll"><LogicalName>PSETUNA.Lib.System.Drawing.PSD.dll</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="..\packages\TgaLib.1.0.2\lib\net461\TgaLib.dll"><LogicalName>PSETUNA.Lib.TgaLib.dll</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="..\LICENSE">
-      <LogicalName>Pan.LICENSE</LogicalName>
+      <LogicalName>PSETUNA.LICENSE</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
-  <Target Name="PublishPan" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+  <Target Name="PublishPSETUNA" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\publish\$(Platform)" />
   </Target>
 </Project>

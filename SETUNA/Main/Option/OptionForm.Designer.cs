@@ -1608,11 +1608,11 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::SETUNA.Properties.Resources.OptionBG;
-            this.pictureBox1.Location = new System.Drawing.Point(-164, 0);
+            this.pictureBox1.Image = Brand.Mascot;
+            this.pictureBox1.Location = new System.Drawing.Point(10, 556);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(664, 900);
+            this.pictureBox1.Size = new System.Drawing.Size(302, 302);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 4;
             this.pictureBox1.TabStop = false;
@@ -1637,7 +1637,8 @@
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "选项";
+            this.Icon = Brand.AppIcon;
+            this.Text = "PSETUNA 设置";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.OptionForm_FormClosed);
             this.Shown += new System.EventHandler(this.OptionForm_Shown);
             this.panel2.ResumeLayout(false);

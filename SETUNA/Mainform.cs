@@ -40,7 +40,7 @@ namespace SETUNA
             _imgpool = new List<ScrapSource>();
             SetSubMenu();
 
-            Text = $"Pan {Application.ProductVersion}";
+            Text = $"PSETUNA {Application.ProductVersion}";
 
             NetUtils.Init();
         }
@@ -429,7 +429,7 @@ namespace SETUNA
             }
             catch
             {
-                MessageBox.Show("无法保存配置文件。", "Pan", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("无法保存配置文件。", "PSETUNA", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
         }
 
@@ -457,7 +457,7 @@ namespace SETUNA
             catch
             {
                 optSetuna = SetunaOption.GetDefaultOption();
-                MessageBox.Show("无法读取配置文件。\n使用默认设置。", "Pan", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                MessageBox.Show("无法读取配置文件。\n使用默认设置。", "PSETUNA", MessageBoxButtons.OK, MessageBoxIcon.Hand);
             }
             finally
             {
@@ -765,7 +765,7 @@ namespace SETUNA
         {
             if (Application.ProductVersion != version)
             {
-                MessageBox.Show("Pan 已经运行在不同的版本。", Application.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                MessageBox.Show("PSETUNA 已经运行在不同的版本。", Application.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                 return;
             }
             if (args.Length > 0)
