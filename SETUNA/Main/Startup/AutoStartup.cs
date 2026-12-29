@@ -16,7 +16,7 @@ namespace SETUNA.Main.Startup
             {
                 if (enabled)
                 {
-                    registryKey.SetValue(Key, Application.ExecutablePath.ToString());
+                    registryKey.SetValue(Key, "\"" + Application.ExecutablePath + "\"");
                 }
                 else
                 {

@@ -1638,7 +1638,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Icon = Brand.AppIcon;
-            this.Text = "PSETUNA 设置";
+            this.Text = "P-SETUNA 设置";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.OptionForm_FormClosed);
             this.Shown += new System.EventHandler(this.OptionForm_Shown);
             this.panel2.ResumeLayout(false);

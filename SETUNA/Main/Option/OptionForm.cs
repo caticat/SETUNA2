@@ -19,6 +19,7 @@ namespace SETUNA.Main.Option
             _pageScrapMenu = pageScrapMenu;
             _so = opt;
             LoadSetunaOption();
+            SetupNavigation();
 
             linkLabel1.Text = "基于 tylearymf/SETUNA2 修改";
             linkLabel1.Links.Add(0, linkLabel1.Text.Length, URLUtils.OriginURL);
@@ -26,7 +27,7 @@ namespace SETUNA.Main.Option
             toolTip1.SetToolTip(linkLabel1, URLUtils.OriginURL);
             toolTip1.SetToolTip(pictureBox1, "形象：上善无形、ZipZipPipe · dsh-desk-pet · CC BY-NC-SA 4.0");
 
-            linkLabel2.Text = $"PSETUNA · 作者 pan · v{System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}";
+            linkLabel2.Text = $"P-SETUNA · 作者 pan · v{System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}";
             linkLabel2.Links.Add(0, linkLabel2.Text.Length, URLUtils.NewURL);
             linkLabel2.LinkClicked += LinkLabel2_LinkClicked;
             toolTip1.SetToolTip(linkLabel2, URLUtils.NewURL);
@@ -223,43 +224,75 @@ namespace SETUNA.Main.Option
         }
 
         // Token: 0x060002D8 RID: 728 RVA: 0x00013F70 File Offset: 0x00012170
-        private void tabControl1_TabIndexChanged(object sender, EventArgs e)
+        private Label[] navigation;
+        private TabPage[] sections;
+        private readonly Dictionary<Control, int> originalTop = new Dictionary<Control, int>();
+
+        private void SetupNavigation()
         {
-            lblMenuAll.Font = new Font(lblMenuAll.Font, FontStyle.Regular);
-            lblMenuCapture.Font = new Font(lblMenuMenu.Font, FontStyle.Regular);
-            lblMenuScrap.Font = new Font(lblMenuScrap.Font, FontStyle.Regular);
-            lblMenuStyle.Font = new Font(lblMenuStyle.Font, FontStyle.Regular);
-            lblMenuMenu.Font = new Font(lblMenuMenu.Font, FontStyle.Regular);
-            lblMenuMisc.Font = new Font(lblMenuMisc.Font, FontStyle.Regular);
-            if (tabControl1.SelectedTab == pageAll)
+            navigation = new[] { lblMenuAll, lblMenuCapture, lblMenuScrap, lblMenuMisc, lblMenuStyle, lblMenuMenu };
+            sections = new[] { pageAll, pageCapture, pageScrap, pageMisc, pageStyle, pageScrapMenu };
+            string[] names = { "常规", "截图与快捷键", "桌面贴图", "标注与取色", "自动操作", "右键菜单" };
+            panel1.BackColor = Color.FromArgb(233, 242, 255);
+            int row = panel1.Height / 13;
+            for (int i = 0; i < navigation.Length; i++)
             {
-                lblMenuAll.Font = new Font(lblMenuAll.Font, FontStyle.Bold);
+                var label = navigation[i];
+                label.Text = names[i];
+                label.TextAlign = ContentAlignment.MiddleLeft;
+                label.Padding = new Padding(panel1.Width / 12, 0, 0, 0);
+                label.SetBounds(0, row / 3 + (i < 4 ? i : i + 1) * row, panel1.Width, row);
+                label.MouseEnter += (s, e) => Highlight(label);
+                label.MouseLeave += (s, e) => Highlight(null);
             }
-            if (tabControl1.SelectedTab == pageCapture)
+            var advanced = new CheckBox {
+                Text = "高级选项", ForeColor = Color.FromArgb(45, 77, 118),
+                Bounds = new Rectangle(panel1.Width / 12, row / 3 + row * 4, panel1.Width * 9 / 10, row)
+            };
+            panel1.Controls.Add(advanced);
+            groupBox6.Text = "运行方式";
+            groupBox7.Text = "启动与置顶";
+            groupBox5.Text = "已关闭的贴图";
+            groupBox14.Text = "鼠标与取色";
+            groupBox4.Text = "选区外观";
+            groupBox3.Text = "再次启动时";
+            groupBox11.Text = "贴图透明度";
+            label5.Text = "双击贴图";
+            foreach (Control control in pageMisc.Controls) originalTop[control] = control.Top;
+            foreach (Control control in pageAll.Controls) originalTop[control] = control.Top;
+            advanced.CheckedChanged += (s, e) => ShowAdvanced(advanced.Checked);
+            ShowAdvanced(false);
+        }
+
+        private void ShowAdvanced(bool show)
+        {
+            if (!show && (tabControl1.SelectedTab == pageStyle || tabControl1.SelectedTab == pageScrapMenu))
+                tabControl1.SelectedTab = pageAll;
+            foreach (Control c in new Control[] { lblMenuStyle, lblMenuMenu, groupBox5, btnInitialize,
+                groupBox3, groupBox12, groupBox11, label4, cmbCreateStyle, groupBox15, groupBox16 })
+                c.Visible = show;
+            foreach (Control c in new Control[] { groupBox7, groupBox13, button2 })
+                c.Top = originalTop[c] - (show ? 0 : originalTop[groupBox7] - originalTop[groupBox5]);
+            foreach (Control c in pageMisc.Controls)
+                if (c != groupBox15 && c != groupBox16)
+                    c.Top = originalTop[c] - (show ? 0 : originalTop[groupBox14] - originalTop[groupBox16]);
+            Highlight(null);
+        }
+
+        private void Highlight(Label hover)
+        {
+            if (navigation == null) return;
+            for (int i = 0; i < navigation.Length; i++)
             {
-                lblMenuCapture.Font = new Font(lblMenuAll.Font, FontStyle.Bold);
-            }
-            if (tabControl1.SelectedTab == pageScrap)
-            {
-                lblMenuScrap.Font = new Font(lblMenuScrap.Font, FontStyle.Bold);
-            }
-            if (tabControl1.SelectedTab == pageStyle)
-            {
-                lblMenuStyle.Font = new Font(lblMenuStyle.Font, FontStyle.Bold);
-            }
-            if (tabControl1.SelectedTab == pageScrapMenu)
-            {
-                lblMenuMenu.Font = new Font(lblMenuMenu.Font, FontStyle.Bold);
-                RefreshScrapMenuStyleList_Menu();
-                RefreshScrapMenuList_Menu(GetStyleIDList_Menu());
-            }
-            if (tabControl1.SelectedTab == pageMisc)
-            {
-                lblMenuMisc.Font = new Font(lblMenuMisc.Font, FontStyle.Bold);
+                var label = navigation[i];
+                bool active = tabControl1.SelectedTab == sections[i];
+                label.BackColor = active ? Color.FromArgb(36, 101, 191) :
+                    label == hover ? Color.FromArgb(212, 230, 253) : Color.Transparent;
+                label.ForeColor = active ? Color.White : Color.FromArgb(35, 61, 99);
             }
         }
 
-        // Token: 0x060002D9 RID: 729 RVA: 0x00014108 File Offset: 0x00012308
+        private void tabControl1_TabIndexChanged(object sender, EventArgs e) => Highlight(null);
         private void SetStyleList_Scrap(ComboBox combo, int defaultid)
         {
             var cstyle = new CStyle
@@ -713,7 +746,7 @@ namespace SETUNA.Main.Option
         // Token: 0x06000300 RID: 768 RVA: 0x00014B37 File Offset: 0x00012D37
         private void lblMenuAll_MouseEnter(object sender, EventArgs e)
         {
-            lblComment.Text = "PSETUNA 常规设置。";
+            lblComment.Text = "P-SETUNA 常规设置。";
         }
 
         // Token: 0x06000301 RID: 769 RVA: 0x00014B49 File Offset: 0x00012D49

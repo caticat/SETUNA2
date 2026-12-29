@@ -435,7 +435,7 @@ namespace SETUNA.Main
                     if (save)
                     {
                         using (var picker = new SaveFileDialog { Filter = "PNG 图片|*.png", DefaultExt = "png",
-                            FileName = "PSETUNA_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") })
+                            FileName = "P-SETUNA_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") })
                         {
                             if (picker.ShowDialog(this) != DialogResult.OK) return;
                             output.Save(picker.FileName, ImageFormat.Png);

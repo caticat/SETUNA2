@@ -1,6 +1,6 @@
-# PSETUNA
+﻿# P-SETUNA
 
-作者 pan。Windows 截图、标注与桌面贴图工具。PSETUNA 在 [tylearymf/SETUNA2](https://github.com/tylearymf/SETUNA2) 的基础上修改，原始软件由 CLEARUP 开发。保留上游 [MIT 许可证](LICENSE)。
+作者 pan。Windows 截图、标注与桌面贴图工具。P-SETUNA 在 [tylearymf/SETUNA2](https://github.com/tylearymf/SETUNA2) 的基础上修改，原始软件由 CLEARUP 开发。保留上游 [MIT 许可证](LICENSE)。
 
 ## 形象与许可
 
@@ -8,13 +8,13 @@
 
 ## 使用
 
-运行单文件 `PSETUNA.exe`。默认框选后快速贴图，按住 Shift 松开鼠标可先标注。贴图按 E 或右键选择「标注图片」进入编辑。直接拖动标记、拉动四角或箭头端点调整大小，双击文字修改，按 Delete 删除。按住 Ctrl 可在已有标记上绘制。
+运行单文件 `P-SETUNA.exe`。默认框选后快速贴图，按住 Shift 松开鼠标可先标注。贴图按 E 或右键选择「标注图片」进入编辑。直接拖动标记、拉动四角或箭头端点调整大小，双击文字修改，按 Delete 删除。按住 Ctrl 可在已有标记上绘制。
 
-[操作说明与快捷键](标注使用说明.txt) · [PSETUNA 仓库](https://github.com/caticat/SETUNA2)
+[操作说明与快捷键](标注使用说明.txt) · [P-SETUNA 仓库](https://github.com/caticat/SETUNA2)
 
 ## 构建
 
-使用 Visual Studio 的 .NET Framework 4.7 桌面开发环境，还原 SETUNA/packages.config 到根目录 packages，构建 SETUNA/SETUNA.csproj 的 Release 配置。单文件输出到 publish/AnyCPU/PSETUNA.exe。可在仓库根目录使用 Windows PowerShell 运行 SETUNATests/AnnotationSmoke.ps1。
+使用 Visual Studio 的 .NET Framework 4.7 桌面开发环境，还原 SETUNA/packages.config 到根目录 packages，构建 SETUNA/SETUNA.csproj 的 Release 配置。单文件输出到 publish/AnyCPU/P-SETUNA.exe。可在仓库根目录使用 Windows PowerShell 运行 SETUNATests/AnnotationSmoke.ps1。
 
 ## 上游 SETUNA2 历史资料
 

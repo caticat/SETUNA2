@@ -7,7 +7,7 @@
     <ProjectGuid>{15D64201-91AD-47B1-8675-5DBB30DF6A39}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>SETUNA</RootNamespace>
-    <AssemblyName>PSETUNA</AssemblyName>
+    <AssemblyName>P-SETUNA</AssemblyName>
     <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -712,7 +712,7 @@
     <EmbeddedResource Include="..\packages\System.Drawing.PSD.0.1.0\lib\net40\System.Drawing.PSD.dll"><LogicalName>PSETUNA.Lib.System.Drawing.PSD.dll</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="..\packages\TgaLib.1.0.2\lib\net461\TgaLib.dll"><LogicalName>PSETUNA.Lib.TgaLib.dll</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="..\LICENSE">
-      <LogicalName>PSETUNA.LICENSE</LogicalName>
+      <LogicalName>P-SETUNA.LICENSE</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <Target Name="PublishPSETUNA" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">

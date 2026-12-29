@@ -9,7 +9,7 @@ namespace SETUNA.Main
         public SplashForm()
         {
             InitializeComponent();
-            Text = "PSETUNA";
+            Text = "P-SETUNA";
             Click += (s, e) => Close();
             SplashTimer.Tick += (s, e) => Close();
         }
@@ -25,7 +25,7 @@ namespace SETUNA.Main
             using (var small = new Font("Segoe UI", 12, GraphicsUnit.Pixel))
             {
                 g.DrawImage(Brand.Mascot, 28, 6, 144, 144);
-                g.DrawString("PSETUNA", title, Brushes.White, 180, 35);
+                g.DrawString("P-SETUNA", title, Brushes.White, 180, 35);
                 g.DrawString("截图   /   标注   /   贴图", details, Brushes.LightSkyBlue, 186, 96);
                 g.DrawString("v" + GetType().Assembly.GetName().Version, small, Brushes.LightSteelBlue, 371, 100);
                 g.DrawLine(Pens.DarkSlateGray, 60, 155, 420, 155);

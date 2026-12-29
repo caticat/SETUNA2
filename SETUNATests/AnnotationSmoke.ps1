@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
-$assembly = [Reflection.Assembly]::LoadFrom((Resolve-Path 'publish/AnyCPU/PSETUNA.exe'))
+$assembly = [Reflection.Assembly]::LoadFrom((Resolve-Path 'publish/AnyCPU/P-SETUNA.exe'))
 $resolver = $assembly.GetType('SETUNA.Program').GetMethod('ResolveLibrary',[Reflection.BindingFlags]'NonPublic,Static')
 $handler = [Delegate]::CreateDelegate([ResolveEventHandler], $resolver)
 [AppDomain]::CurrentDomain.add_AssemblyResolve($handler)
