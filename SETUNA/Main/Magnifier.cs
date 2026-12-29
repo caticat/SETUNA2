@@ -1,123 +1,74 @@
 ﻿using System;
 using System.Drawing;
-using System.Timers;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace SETUNA.Main
 {
     public partial class Magnifier : Form
     {
-        const int scale = 4;
-
-
-        public LocationType LocationType { set; get; } = LocationType.LeftTop;
-
-        System.Timers.Timer timer;
-
+        private Point pixel;
+        private const int Cell = 10;
 
         public Magnifier()
         {
             InitializeComponent();
-
-            timer = new System.Timers.Timer
-            {
-                Enabled = false,
-                Interval = 100
-            };
-            timer.Enabled = false;
-            timer.Elapsed += new ElapsedEventHandler(timer_Tick);
+            ShowInTaskbar = false;
+            BackColor = label1.BackColor = Color.FromArgb(34, 38, 46);
+            label1.ForeColor = Color.White;
+            int width = Math.Max(230, label1.Font.Height * 18);
+            width = width / 20 * 20 + Cell;
+            pictureBox1.Bounds = new Rectangle(2, 2, width, 110);
+            label1.Bounds = new Rectangle(2, 113, width, label1.Font.Height * 3 + 10);
+            ClientSize = new Size(width + 4, label1.Bottom + 2);
+            pictureBox1.Paint += PaintPixels;
         }
 
-        public void SetLocation(LocationType location)
+        protected override bool ShowWithoutActivation => true;
+
+        private static Point Local(Point p)
         {
-            LocationType = location;
             var bounds = CaptureForm.TargetScreen.Bounds;
-
-            switch (location)
-            {
-                case LocationType.LeftTop:
-                    Location = new Point(bounds.X + 1, bounds.Y + 1); ;
-                    break;
-                case LocationType.RightBottom:
-                    Location = new Point(bounds.X + bounds.Width - Width - 1, bounds.Y + bounds.Height - Height - 1);
-                    break;
-            }
+            return new Point(Math.Max(0, Math.Min(bounds.Width - 1, p.X - bounds.X)),
+                Math.Max(0, Math.Min(bounds.Height - 1, p.Y - bounds.Y)));
         }
+
+        internal static Color Sample(Point p)
+        {
+            var local = Local(p);
+            return ((Bitmap)CaptureForm.ImgSnap).GetPixel(local.X, local.Y);
+        }
+
+        internal static string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
 
         public void SetText(int x, int y, int width, int height)
         {
-            label1.Text = string.Format("X:{0}, Y:{1}, W:{2}, H:{3}", x, y, width, height);
+            var bounds = CaptureForm.TargetScreen.Bounds;
+            var p = new Point(x, y);
+            pixel = Local(p);
+            var c = Sample(p);
+            label1.Text = $"X {x}  Y {y}   {width} × {height}\nRGB {c.R}, {c.G}, {c.B}   {Hex(c)}\nC 复制颜色   方向键微调";
+            Location = new Point(x + Width + 20 < bounds.Right ? x + 18 : x - Width - 18,
+                y + Height + 20 < bounds.Bottom ? y + 18 : y - Height - 18);
+            pictureBox1.Invalidate();
         }
 
-        void ChangeLocation()
+        private void PaintPixels(object sender, PaintEventArgs e)
         {
-            if (LocationType == LocationType.LeftTop)
-            {
-                SetLocation(LocationType.RightBottom);
-            }
-            else
-            {
-                SetLocation(LocationType.LeftTop);
-            }
-        }
-
-        void CheckPosition()
-        {
-            var cursorPos = Cursor.Position;
-            var pictureWidth = pictureBox1.Width;
-            var pictureHeight = pictureBox1.Height;
-            var point = new Point(cursorPos.X - pictureWidth / 2, cursorPos.Y - pictureHeight / 2);
-
-            var mouseRect = new Rectangle(point, new Size(pictureWidth, pictureHeight));
-            var viewRect = new Rectangle(Location, Size);
-
-            if (mouseRect.IntersectsWith(viewRect))
-            {
-                ChangeLocation();
-            }
-        }
-
-        void RefreshImage()
-        {
-            var pictureWidth = pictureBox1.Width;
-            var pictureHeight = pictureBox1.Height;
-
-            var bt = new Bitmap(pictureWidth / scale, pictureHeight / scale);
-            var g = Graphics.FromImage(bt);
-            g.CopyFromScreen(
-                new Point(Cursor.Position.X - bt.Width / 2, Cursor.Position.Y - bt.Height / 2),
-                new Point(0, 0),
-                bt.Size);
-            var dc1 = g.GetHdc();
-            g.ReleaseHdc(dc1);
-            pictureBox1.Image = bt.ScaleToSize(pictureWidth, pictureHeight);
+            var g = e.Graphics;
+            var rect = pictureBox1.ClientRectangle;
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            g.PixelOffsetMode = PixelOffsetMode.Half;
+            g.DrawImage(CaptureForm.ImgSnap, rect, pixel.X - rect.Width / Cell / 2,
+                pixel.Y - rect.Height / Cell / 2, rect.Width / Cell, rect.Height / Cell, GraphicsUnit.Pixel);
+            var center = new Rectangle((rect.Width - Cell) / 2, (rect.Height - Cell) / 2, Cell, Cell);
+            g.DrawRectangle(Pens.White, center);
+            g.DrawRectangle(Pens.Black, Rectangle.Inflate(center, 1, 1));
         }
 
         private void Magnifier_VisibleChanged(object sender, EventArgs e)
         {
-            timer.Enabled = Visible;
-
-            if (Visible)
-            {
-                TopMost = true;
-                SetLocation(LocationType);
-            }
+            if (Visible) TopMost = true;
         }
-
-        private void timer_Tick(object sender, ElapsedEventArgs e)
-        {
-            if (IsHandleCreated)
-            {
-                Invoke(new Action(CheckPosition));
-                Invoke(new Action(RefreshImage));
-            }
-        }
-    }
-
-
-    public enum LocationType
-    {
-        LeftTop,
-        RightBottom,
     }
 }

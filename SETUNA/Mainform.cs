@@ -167,7 +167,10 @@ namespace SETUNA
                     {
                         if (clipBitmap != null)
                         {
-                            scrapBook.AddScrap(clipBitmap, cform.ClipStart.X, cform.ClipStart.Y, cform.ClipSize.Width, cform.ClipSize.Height);
+                            if (cform.Annotate)
+                                AnnotationEditor.CaptureSelection(scrapBook, new Rectangle(cform.ClipStart, cform.ClipSize));
+                            else
+                                scrapBook.AddScrap(clipBitmap, cform.ClipStart.X, cform.ClipStart.Y, cform.ClipSize.Width, cform.ClipSize.Height);
                         }
                     }
                 }
@@ -305,6 +308,14 @@ namespace SETUNA
                     base.Visible = optSetuna.Setuna.ShowMainWindow;
                 }
                 subMenu.Items.Clear();
+                var shortcut = optSetuna.Setuna.AnnotationKey;
+                var caption = shortcut != Keys.None && keyBook.FindKeyItem(shortcut) == null
+                    ? "标注图片…    " + shortcut : "标注图片…";
+                subMenu.Items.Add(caption, null, (sender, args) =>
+                {
+                    var target = subMenu.Scrap;
+                    BeginInvoke(new Action(() => AnnotationEditor.Edit(target)));
+                });
                 foreach (var num in optSetuna.Scrap.SubMenuStyles)
                 {
                     if (num >= 0)
@@ -377,6 +388,10 @@ namespace SETUNA
             {
                 var scrapBase = (ScrapBase)sender;
                 keyItem.ParentStyle.Apply(ref scrapBase);
+            }
+            else if (e.key != Keys.None && e.key == optSetuna.Setuna.AnnotationKey && sender is ScrapBase target)
+            {
+                AnnotationEditor.Edit(target);
             }
         }
 

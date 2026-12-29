@@ -75,6 +75,12 @@ namespace SETUNA.Main.Option
             checkBox_cursor.Checked = _so.Setuna.CursorEnabled;
             checkBox_fullscreenCursor.Checked = _so.Setuna.FullscreenCursor;
             checkBox_magnifier.Checked = _so.Setuna.MagnifierEnabled;
+            annotateCapture.Checked = _so.Setuna.AnnotateCapture;
+            annotationKey.Items.Clear();
+            annotationKey.Items.Add("关闭");
+            for (var key = Keys.A; key <= Keys.Z; key++)
+                annotationKey.Items.Add(key);
+            annotationKey.SelectedIndex = Math.Max(0, annotationKey.Items.IndexOf(_so.Setuna.AnnotationKey));
 
             radioButton1_fullscreenCursor.Checked = _so.Setuna.FullscreenCursorSolid;
             radioButton2_fullscreenCursor.Checked = !_so.Setuna.FullscreenCursorSolid;
@@ -150,6 +156,8 @@ namespace SETUNA.Main.Option
             _so.Setuna.CursorEnabled = checkBox_cursor.Checked;
             _so.Setuna.FullscreenCursor = checkBox_fullscreenCursor.Checked;
             _so.Setuna.MagnifierEnabled = checkBox_magnifier.Checked;
+            _so.Setuna.AnnotateCapture = annotateCapture.Checked;
+            _so.Setuna.AnnotationKey = annotationKey.SelectedItem is Keys key ? key : Keys.None;
 
             _so.Setuna.FullscreenCursorSolid = radioButton1_fullscreenCursor.Checked;
             _so.Setuna.FullscreenCursorColorR = pictureBox_fullscreenCursor.BackColor.R;

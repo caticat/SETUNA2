@@ -190,8 +190,12 @@ namespace SETUNA.Main
         }
 
         // Token: 0x0600029D RID: 669 RVA: 0x0000E104 File Offset: 0x0000C304
+        private bool showMagnifier;
+
         public void ShowCapture(SetunaOption.SetunaOptionData opt)
         {
+            showMagnifier = opt.MagnifierEnabled;
+            blDrag = false;
             if (CaptureForm.ImgSnap == null)
             {
                 return;
@@ -384,7 +388,7 @@ namespace SETUNA.Main
                 fullscreenVerLine.Refresh();
             }
 
-            if (Mainform.Instance.optSetuna.Setuna.MagnifierEnabled)
+            if (showMagnifier)
             {
                 magnifier.Opacity = base.Opacity;
                 magnifier.Visible = base.Visible;
@@ -394,6 +398,7 @@ namespace SETUNA.Main
             Refresh();
             Thread.Sleep(10);
             base.Opacity = 0.99000000953674316;
+            Activate();
 
             if (Mainform.Instance.optSetuna.Setuna.FullscreenCursor)
             {
@@ -404,9 +409,9 @@ namespace SETUNA.Main
                 fullscreenVerLine.Opacity = base.Opacity;
             }
 
-            if (Mainform.Instance.optSetuna.Setuna.MagnifierEnabled)
+            if (showMagnifier)
             {
-                magnifier.SetLocation(magnifier.LocationType);
+                magnifier.SetText(Cursor.Position.X, Cursor.Position.Y, 0, 0);
                 magnifier.Opacity = base.Opacity;
             }
         }
@@ -590,7 +595,9 @@ namespace SETUNA.Main
             ptEnd.X = targetScreen.Bounds.X + e.X;
             ptEnd.Y = targetScreen.Bounds.Y + e.Y;
             blDrag = false;
-            EntryCapture(ptStart, ptEnd);
+            Annotate = Mainform.Instance.optSetuna.Setuna.AnnotateCapture ^ ModifierKeys.HasFlag(Keys.Shift);
+            try { EntryCapture(ptStart, ptEnd); }
+            finally { Annotate = false; }
         }
 
         // Token: 0x060002AE RID: 686 RVA: 0x0000EEF4 File Offset: 0x0000D0F4
@@ -615,7 +622,7 @@ namespace SETUNA.Main
                 DrawSelectArea(0, 0, 1, 1, BoundsSpecified.All);
             }
 
-            if (Mainform.Instance.optSetuna.Setuna.MagnifierEnabled)
+            if (showMagnifier)
             {
                 var cursorPos = Cursor.Position;
                 var point = Point.Empty;
@@ -737,6 +744,38 @@ namespace SETUNA.Main
         }
 
         // Token: 0x060002B6 RID: 694 RVA: 0x0000F2F0 File Offset: 0x0000D4F0
+        internal bool Annotate { get; private set; }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys key)
+        {
+            var p = Cursor.Position;
+            switch (key)
+            {
+                case Keys.Left: p.X--; break;
+                case Keys.Right: p.X++; break;
+                case Keys.Up: p.Y--; break;
+                case Keys.Down: p.Y++; break;
+                case Keys.M:
+                    showMagnifier = !showMagnifier;
+                    magnifier.SetText(p.X, p.Y, 0, 0);
+                    magnifier.Opacity = Opacity;
+                    magnifier.Visible = showMagnifier;
+                    Activate();
+                    return true;
+                case Keys.C:
+                case Keys.Control | Keys.C:
+                    try { Clipboard.SetText(Magnifier.Hex(Magnifier.Sample(p))); }
+                    catch (ExternalException ex) { MessageBox.Show(this, ex.Message); return true; }
+                    blDrag = false;
+                    DialogResult = DialogResult.Cancel;
+                    EndCapture();
+                    return true;
+                default: return base.ProcessCmdKey(ref msg, key);
+            }
+            Cursor.Position = p;
+            return true;
+        }
+
         private void CaptureForm_KeyUp(object sender, KeyEventArgs e)
         {
             if (e.Control && e.KeyCode == Keys.V && Clipboard.ContainsImage())

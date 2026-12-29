@@ -44,7 +44,7 @@ namespace SETUNA.Main.Option
             setunaOption.Setuna.TopMostEnabled = false;
             setunaOption.Setuna.CursorEnabled = false;
             setunaOption.Setuna.FullscreenCursor = false;
-            setunaOption.Setuna.MagnifierEnabled = false;
+            setunaOption.Setuna.MagnifierEnabled = true;
             setunaOption.Setuna.FullscreenCursorSolid = true;
             setunaOption.Setuna.FullscreenCursorColorR = Color.Orange.R;
             setunaOption.Setuna.FullscreenCursorColorG = Color.Orange.G;
@@ -1031,7 +1031,7 @@ namespace SETUNA.Main.Option
                 TopMostEnabled = false;
                 CursorEnabled = false;
                 FullscreenCursor = false;
-                MagnifierEnabled = false;
+                MagnifierEnabled = true;
 
                 FullscreenCursorSolid = true;
                 FullscreenCursorColorR = Color.Orange.R;
@@ -1122,6 +1122,10 @@ namespace SETUNA.Main.Option
             public bool FullscreenCursor;
 
             public bool MagnifierEnabled;
+
+            public bool AnnotateCapture;
+
+            public Keys AnnotationKey = Keys.E;
 
             public bool BackgroundTransparentEnabled;
 

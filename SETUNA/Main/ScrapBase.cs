@@ -181,6 +181,9 @@ namespace SETUNA.Main
         // Token: 0x06000054 RID: 84 RVA: 0x000039BE File Offset: 0x00001BBE
         private void ImageAllDispose()
         {
+            Original?.Dispose();
+            Original = null;
+            Marks = null;
             ImageDispose(ref imgView);
         }
 
@@ -1011,6 +1014,8 @@ namespace SETUNA.Main
         public ScrapBook _parent;
 
         // Token: 0x04000024 RID: 36
+        internal Bitmap Original;
+        internal List<Annotation> Marks;
         private Image imgView;
 
         // Token: 0x04000025 RID: 37

@@ -1324,6 +1324,18 @@
             // 
             this.pageMisc.BackColor = System.Drawing.Color.White;
             this.pageMisc.Controls.Add(this.groupBox14);
+            this.pageMisc.Controls.Add(this.annotateCapture);
+            this.pageMisc.Controls.Add(this.annotationKey);
+            this.pageMisc.Controls.Add(new System.Windows.Forms.Label {
+                Location = new System.Drawing.Point(30, 552), AutoSize = true, Text = "贴图标注快捷键"
+            });
+            this.annotationKey.Location = new System.Drawing.Point(270, 545);
+            this.annotationKey.Width = 150;
+            this.annotationKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.pageMisc.Controls.Add(new System.Windows.Forms.Label {
+                Location = new System.Drawing.Point(30, 625), AutoSize = true,
+                Text = "已有样式快捷键优先。截图时按 M 切换放大镜，按 C 复制颜色。"
+            });
             this.pageMisc.Controls.Add(this.groupBox16);
             this.pageMisc.Controls.Add(this.groupBox15);
             this.pageMisc.Location = new System.Drawing.Point(4, 43);
@@ -1346,6 +1358,9 @@
             this.groupBox14.TabIndex = 14;
             this.groupBox14.TabStop = false;
             this.groupBox14.Text = "其他";
+            this.annotateCapture.AutoSize = true;
+            this.annotateCapture.Location = new System.Drawing.Point(30, 475);
+            this.annotateCapture.Text = "框选后先标注再贴图（默认关闭，按住 Shift 松开鼠标可临时切换）";
             // 
             // checkBox_cursor
             // 
@@ -1367,8 +1382,8 @@
             this.checkBox_magnifier.Name = "checkBox_magnifier";
             this.checkBox_magnifier.Size = new System.Drawing.Size(411, 34);
             this.checkBox_magnifier.TabIndex = 6;
-            this.checkBox_magnifier.Text = "截图时显示放大镜以供参考";
-            this.toolTip1.SetToolTip(this.checkBox_magnifier, "截图时显示放大镜以供参考");
+            this.checkBox_magnifier.Text = "截图时显示放大镜和颜色";
+            this.toolTip1.SetToolTip(this.checkBox_magnifier, "截图时显示放大镜和颜色");
             this.checkBox_magnifier.UseVisualStyleBackColor = true;
             // 
             // groupBox16
@@ -1979,6 +1994,8 @@
         private System.Windows.Forms.Label lblMenuAll;
         private System.Windows.Forms.GroupBox groupBox14;
         private System.Windows.Forms.CheckBox checkBox_cursor;
+        private readonly System.Windows.Forms.ComboBox annotationKey = new System.Windows.Forms.ComboBox();
+        private readonly System.Windows.Forms.CheckBox annotateCapture = new System.Windows.Forms.CheckBox();
         private System.Windows.Forms.CheckBox checkBox_magnifier;
     }
 }
